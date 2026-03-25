@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>永達保經 首席經理｜尊榮 易經家族財富傳承樹</title>
+    <style>
+        /* =========================================
+           1. 基礎設定 (高對比、大字體 18px以上)
+           ========================================= */
+        :root {
+            --bg-liquid: linear-gradient(135deg, #fdfbfb 0%, #ebedee 20%, #f5d3cb 50%, #f2c2b3 80%, #e8baaa 100%);
+            --glass-bg: rgba(255, 255, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-dark: #3e2723; /* 深咖啡色，確保高對比易讀 */
+            --text-gold: #b8860b;
+            --text-red: #8b0000;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            font-size: 18px; /* 基礎字體大小 */
+            color: var(--text-dark);
+            min-height: 100vh;
+            background: var(--bg-liquid);
+            background-size: 400% 400%;
+            animation: liquidFlow 15s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes liquidFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* =========================================
+           2. 網頁標題區
+           ========================================= */
+        header {
+            margin-top: 50px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem; /* 大標題 */
+            font-weight: 900;
+            color: var(--text-red);
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #5d4037;
+        }
+
+        /* =========================================
+           3. 八卦家族樹排版 (Flexbox架構)
+           ========================================= */
+        .family-tree-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* 第一排：父母 (乾、坤) */
+        .parents-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* 子女區域 (自動彈性排版) */
+        .children-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .children-type-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; /* 如果不足8個，會自動換行居中 */
+            gap: 20px;
+        }
+
+        /* =========================================
+           4. 液態毛玻璃互動卡片 (隱藏式按鍵)
+           ========================================= */
+        .family-member-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            width: calc(33% - 40px); /* 電腦版三個一排 */
+            min-width: 300px;
+            box-shadow: 0 8px 32px 0 rgba(139, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden; /* 隱藏展開的內容 */
+        }
+
+        /* 響應式：平板、手機自動變寬 */
+        @media (max-width: 900px) {
+            .family-member-card { width: calc(50% - 20px); }
+        }
+        @media (max-width: 600px) {
+            .family-member-card { width: 100%; }
+        }
+
+        /* 卡片上浮效果 */
+        .family-member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(184, 134, 11, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+        }
+
+        /* 卡片表層標題 */
+        .card-header {
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .trigram-symbol {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--text-gold);
+        }
+
+        .member-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #7b1fa2; /* 高對比深紫色 */
+            margin: 0;
+        }
+
+        .member-role {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #5d4037;
+        }
+
+        /* 隱藏的詳細說明區塊 */
+        .card-details {
+            max-height: 0; /* 預設高度為0 */
+            opacity: 0;
+            transition: all 0.5s ease-out; /* 展開動畫 */
+            padding-top: 0;
+            text-align: left;
+            border-top: 0px solid rgba(255,255,255,0.3);
+            margin-top: 0;
+        }
+
+        /* 展開時的樣式 */
+        .family-member-card.active .card-details {
+            max-height: 500px; /* 給一個足夠大的高度 */
+            opacity: 1;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin-top: 15px;
+        }
+
+        .detail-point {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .detail-point strong {
+            color: var(--text-red); /* 重點字體變紅 */
+        }
+
+        /* 展開/收合的小圖示 */
+        .toggle-icon {
+            font-size: 1rem;
+            color: #9e9e9e;
+            transition: transform 0.3s;
+        }
+        .family-member-card.active .toggle-icon {
+            transform: rotate(180deg); /* 展開時旋轉 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-background"></div>
+
+    <header>
+        <h1>尊榮 易經家族財富傳承樹</h1>
+        <p class="subtitle">圓滿父母心的同理規劃｜大字體、高對比 尊榮版</p>
+    </header>
+
+    <div class="family-tree-container">
+        
+        <div class="parents-row">
+            
+            <div class="family-member-card" id="qian">
+                <div class="card-header" onclick="toggleCard('qian')">
+                    <div class="trigram-symbol">☰</div>
+                    <h2 class="member-title">1. 乾 (天)</h2>
+                    <div class="member-role">父｜一家之主、企業創辦人 <span class="toggle-icon">▼</span></div>
+                </div>
+                <div class="card-details">
+                    <div class="detail-point">🛡️ <strong>絕對控制權：</strong> 在世時確保對資產擁有最高決策權，避免過早贈與導致權力旁落。</div>
+                    <div class="detail-point">💰 <strong>預留稅源規劃：</strong> 運用壽險槓桿創造免稅現金，確保繼承發生時子女有現金繳納遺產稅，不需賤賣祖產。</div>
+                </div>
+            </div>
+
+            <div class="family-member-card" id="kun">
+                <div class="card-header" onclick="toggleCard('kun')">
+                    <div class="trigram-symbol">☷</div>
+                    <h2 class="member-title">8. 坤 (地)</h2>
+                    <div class="member-role">母｜核心後盾、家庭靈魂 <span class="toggle-icon">▼</span></div>
+                </div>
+                <div class="card-details">
+                    <div class="detail-point">💍 <strong>配偶剩餘財產差額分配請求權：</strong> 合法梳理名下資產，降低第一順位繼承時的稅務壓力。</div>
+                    <div class="detail-point">🕰️ <strong>尊榮退休現金流：</strong> 提早配置年金險或信託，確保晚年擁有尊嚴、不可撼動的專屬生活費。</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="children-section">
+            
+            <div class="children-type-row">
+                
+                <div class="family-member-card" id="zhen">
+                    <div class="card-header" onclick="toggleCard('zhen')">
+                        <div class="trigram-symbol">☳</div>
+                        <h2 class="member-title">4. 震 (雷)</h2>
+                        <div class="member-role">長男｜家族接班人、企業動能 <span class="toggle-icon">▼</span></div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-point">🏢 <strong>企業關鍵人物Keyman規劃：</strong> 針對接班人配置大額壽險，防止因突發變故導致企業營運與資金鏈斷裂。</div>
+                        <div class="detail-point">⚖️ <strong>股權分配補償：</strong> 獲得企業股份同時，運用保險理賠金補償其他手足，做到「分家不分心」。</div>
+                    </div>
+                </div>
+
+                <div class="family-member-card" id="kan">
+                    <div class="card-header" onclick="toggleCard('kan')">
+                        <div class="trigram-symbol">☵</div>
+                        <h2 class="member-title">6. 坎 (水)</h2>
+                        <div class="member-role">中男｜創業或專業經理人 <span class="toggle-icon">▼</span></div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-point">🚀 <strong>創業基金規劃：</strong> 透過分紅險或投資型保單，提早儲備未來的創業或深造第一桶金。</div>
+                        <div class="detail-point">📉 <strong>專屬債務防火牆：</strong> 用壽險與指定受益人機制，隔離未來的商業經營負債風險，守護家人。</div>
+                    </div>
+                </div>
+
+                <div class="family-member-card" id="gen">
+                    <div class="card-header" onclick="toggleCard('gen')">
+                        <div class="trigram-symbol">☶</div>
+                        <h2 class="member-title">7. 艮 (山)</h2>
+                        <div class="member-role">少男｜幼子或特殊照顧需求 <span class="toggle-icon">▼</span></div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-point">🧸 <strong>家族信託特定受益人：</strong> 對於無資產管理能力或需特殊照顧的幼子，透過信託確保其終身生活無虞。</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="children-type-row">
+                
+                <div class="family-member-card" id="xun">
+                    <div class="card-header" onclick="toggleCard('xun')">
+                        <div class="trigram-symbol">☴</div>
+                        <h2 class="member-title">5. 巽 (風)</h2>
+                        <div class="member-role">長女｜掌上明珠、婚嫁規劃 <span class="toggle-icon">▼</span></div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-point">🎀 <strong>專屬嫁妝與教育基金：</strong> 提早佈局不可撤銷的資產（如保單/信託），作為女兒最堅實的底氣。</div>
+                        <div class="detail-point">🚫 <strong>婚前財產防火牆：</strong> 將贈與資產鎖在保單中，確保不因未來婚姻變故被列入共同財產分配。</div>
+                    </div>
+                </div>
+
+                <div class="family-member-card" id="li">
+                    <div class="card-header" onclick="toggleCard('li')">
+                        <div class="trigram-symbol">☲</div>
+                        <h2 class="member-title">3. 離 (火)</h2>
+                        <div class="member-role">中女｜自主性高、事業女強人 <span class="toggle-icon">▼</span></div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-point">💡 <strong>個人專屬稅務規劃：</strong> 高收入女強人需要的是合法降稅與靈活資產配置，建立個人金庫。</div>
+                    </div>
+                </div>
+
+                <div class="family-member-card" id="dui">
+                    <div class="card-header" onclick="toggleCard('dui')">
+                        <div class="trigram-symbol">☱</div>
+                        <h2 class="member-title">2. 兌 (澤)</h2>
+                        <div class="member-role">少女｜幼女、深受寵愛 <span class="toggle-icon">▼</span></div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-point">🎈 <strong>確保終身被愛的權利：</strong> 用要保人/受益人的設定，將父母無盡的愛，轉化為未來持續、確定的現金流祝福。</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // 設定點擊卡片後的互動效果：展開/收合
+        function toggleCard(cardId) {
+            // 找到被點擊的卡片
+            const selectedCard = document.getElementById(cardId);
+            
+            // 如果卡片目前是展開狀態(active)，就收合它
+            if (selectedCard.classList.contains('active')) {
+                selectedCard.classList.remove('active');
+            } else {
+                // 如果是收合狀態，先收合所有其他卡片(一次只展示一個)
+                const allCards = document.querySelectorAll('.family-member-card');
+                allCards.forEach(card => card.classList.remove('active'));
+                
+                // 再展開這張卡片
+                selectedCard.classList.add('active');
+            }
+        }
+    }
+    </script>
+
+</body>
+</html>
